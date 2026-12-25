@@ -725,7 +725,81 @@ html.ultra .fab{box-shadow:0 8px 20px rgba(0,0,0,.45)}
 .stage[data-s="1"] .photo,.stage[data-s="2"] .photo,.stage[data-s="3"] .photo,.stage[data-s="4"] .photo{transform:translateX(calc(-23vw - 50%)) scale(1.32)}
 @media(max-width:820px){.stage[data-s="1"] .photo,.stage[data-s="2"] .photo,.stage[data-s="3"] .photo,.stage[data-s="4"] .photo{transform:translateX(-50%) translateY(var(--mty,0px)) scale(var(--mk,.68));transform-origin:50% 100%}
 .stage[data-s="1"] .photo img:not(.old),.stage[data-s="2"] .photo img:not(.old),.stage[data-s="3"] .photo img:not(.old),.stage[data-s="4"] .photo img:not(.old){--m1:88%;--m2:100%}}
-</style></head>
+</style><style id="vp-style">
+.vp{position:relative;direction:ltr;overflow:hidden;border-radius:14px;background:radial-gradient(120% 80% at 50% 0,#1c3052,#060d1f);-webkit-tap-highlight-color:transparent}
+.vcard .vp video{background:transparent;border-radius:0;cursor:pointer}
+.vp button{display:grid;place-items:center;padding:0;border:0;cursor:pointer;background:none;color:#fff}
+.vp svg{width:18px;height:18px;fill:currentColor}
+.vp .vp-big{position:absolute;top:50%;left:50%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;background:#e9ff3f;color:#0a1630;box-shadow:0 0 0 8px rgba(233,255,63,.18),0 8px 24px rgba(0,0,0,.4);transition:opacity .2s,scale .2s}
+.vp .vp-big svg{width:26px;height:26px}
+.vp .vp-big:hover{scale:1.08}
+.vp.on .vp-big{opacity:0;pointer-events:none}
+.vp-bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:14px;background:rgba(8,16,36,.82);border:1px solid rgba(233,255,63,.3);transition:opacity .25s,translate .25s}
+.vp:not(.used) .vp-bar,.vp.on.idle .vp-bar{opacity:0;translate:0 8px;pointer-events:none}
+.vp.on.idle .vp-bar:focus-within{opacity:1;translate:0;pointer-events:auto}
+.vp .vp-bar button{width:28px;height:28px;flex:none;border-radius:8px}
+.vp .vp-bar button:hover{color:#e9ff3f;background:rgba(255,255,255,.1)}
+.vp button:focus-visible,.vp input:focus-visible{outline:2px solid #e9ff3f;outline-offset:2px}
+.vp-seek{flex:1;min-width:0;height:22px;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;--p:0%}
+.vp-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#e9ff3f var(--p),rgba(255,255,255,.25) var(--p))}
+.vp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border:0;border-radius:50%;background:#e9ff3f}
+.vp-seek::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.25)}
+.vp-seek::-moz-range-progress{height:4px;border-radius:4px;background:#e9ff3f}
+.vp-seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#e9ff3f}
+.vp-time{flex:none;font-size:11px;font-variant-numeric:tabular-nums;color:#dbe4f5}
+.vp:fullscreen{border-radius:0}
+.vcard .vp:fullscreen video{height:100%}
+</style>
+<style id="mobile-tune">
+@media (max-width:600px){
+  /* الإحصائيات في صف واحد */
+  html body .wtop .wstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+  html body .wtop .wstats .ws{min-width:0;padding-inline:4px}
+  /* أزرار الأقسام: 3 أعمدة متساوية وسهلة اللمس */
+  html body :has(>a.go2){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+  html body a.go2.chip{justify-content:center;gap:6px;min-height:44px;margin:0;padding:6px 8px;text-align:center;line-height:1.3;font-size:12.5px}
+  /* كارت القسم: العنوان والسهم فوق، والوصف بعرض الكارت */
+  html body .wlist .wc{padding:16px 14px;border-radius:20px}
+  html body .wlist .wc .wh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+  html body .wlist .wc .wh>div:first-of-type{display:contents}
+  html body .wlist .wc .wh h2{grid-area:1/1;font-size:clamp(24px,7.6vw,32px);line-height:1.25}
+  html body .wlist .wc .wh .en{grid-area:2/1;margin:0;font-size:10.5px;letter-spacing:.18em}
+  html body .wlist .wc .wh .chev{grid-area:1/2/3/3;width:44px;height:44px}
+  html body .wlist .wc .wh .wnote{grid-area:3/1/4/3;margin-top:6px;font-size:13.5px;line-height:1.75}
+  html body .wlist .wc:not(.open) .wh .wnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  html body .wlist .wc .wh .chip{grid-area:4/1/5/3;justify-self:start;margin-top:6px}
+  html body .bnote{font-size:13px;line-height:1.75}
+  /* مساحة لمس أكبر */
+  html body .act{min-width:40px;min-height:40px}
+  html body .cc-copy{min-width:44px;min-height:44px}
+  html body a.cc-a,html body a.cc-call{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:44px}
+  /* واتساب أصغر عشان ما يغطيش الشغل */
+  html body a.fab{gap:7px;min-height:42px;padding:9px 14px;font-size:12px;inset-inline-start:10px}
+  html body .vcard{flex-basis:76vw;padding:7px}
+}
+</style>
+<style id="bf-style">
+.bf{max-width:760px;margin:0 auto clamp(22px,4vh,40px);padding:clamp(16px,3vw,34px);border-radius:26px;text-align:right;direction:rtl;background:linear-gradient(160deg,rgba(40,70,140,.35),rgba(8,18,45,.7));border:1px solid rgba(233,255,63,.35);scroll-margin-top:90px}
+.bf h3{font-size:clamp(22px,3vw,32px);color:#e9ff3f;line-height:1.4}
+.bf>p{margin:2px 0 8px;color:#c4d0ea;font-size:14px}
+.bf fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+.bf legend{margin-bottom:8px;font-weight:700;font-size:14px}
+.bf-opts{display:flex;flex-wrap:wrap;gap:8px}
+.bf-opts label{position:relative;cursor:pointer}
+.bf-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.bf-opts span{display:flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;font-size:13.5px;border:1px solid rgba(190,225,255,.3);background:rgba(255,255,255,.05);transition:background .2s,color .2s}
+.bf-opts input:checked+span{background:#e9ff3f;border-color:#e9ff3f;color:#0a1630;font-weight:700}
+.bf-opts input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.bf-f{display:block;margin-top:14px;font-weight:700;font-size:14px}
+.bf-f input,.bf-f textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border-radius:14px;border:1px solid rgba(190,225,255,.3);background:rgba(3,8,22,.6);color:#fff;font:400 16px/1.6 inherit;font-family:inherit;resize:vertical}
+.bf-f input:focus,.bf-f textarea:focus{outline:2px solid #e9ff3f;outline-offset:1px}
+.bf-prev{margin-top:16px;padding:12px 16px;border-radius:16px 4px 16px 16px;background:rgba(233,255,63,.09);border:1px dashed rgba(233,255,63,.4);font-size:13.5px;line-height:1.9}
+.bf-prev b{display:block;color:#e9ff3f;font-size:12px}
+.bf-prev output{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+.bf button{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:999px;cursor:pointer;background:#e9ff3f;color:#0a1630;font:700 17px inherit;font-family:inherit}
+.bf button:hover{filter:brightness(1.08)}
+</style>
+</head>
 <body>
 <a id="top"></a>
 <nav class="nv" id="nv" aria-label="أقسام الموقع">
@@ -1116,7 +1190,17 @@ if(window.THREE)boot();else{const ts=document.getElementById('threejs');if(ts)ts
 </section>
 <section id="contact" class="ct" aria-labelledby="ct-h">
 <header class="ct-head"><span class="chip"><b></b>Contact</span><h2 id="ct-h" class="grad">لنصنع معًا شيئًا <span class="lmtxt">يستحق أن يُرى.</span></h2><p>تواصل معي</p></header>
-<form class="bf" id="brief" aria-labelledby="bf-h"><h3 id="bf-h">جهّز طلبك في ثواني</h3><p>اختار اللي يناسبك، والرسالة هتتكتب لوحدها.</p><fieldset><legend>محتاج إيه؟</legend><div class="bf-opts"><label><input type="radio" name="type" value="تصميم سوشيال ميديا" checked><span>تصميم سوشيال ميديا</span></label><label><input type="radio" name="type" value="Key Visual"><span>Key Visual</span></label><label><input type="radio" name="type" value="Photo Manipulation"><span>Photo Manipulation</span></label><label><input type="radio" name="type" value="فيديو وموشن"><span>فيديو وموشن</span></label><label><input type="radio" name="type" value="حاجة تانية"><span>حاجة تانية</span></label></div></fieldset><fieldset><legend>الكمية</legend><div class="bf-opts"><label><input type="radio" name="size" value="تصميم واحد" checked><span>تصميم واحد</span></label><label><input type="radio" name="size" value="مجموعة تصميمات"><span>مجموعة تصميمات</span></label><label><input type="radio" name="size" value="شغل شهري"><span>شغل شهري</span></label></div></fieldset><fieldset><legend>الميعاد</legend><div class="bf-opts"><label><input type="radio" name="time" value="مرن" checked><span>مرن</span></label><label><input type="radio" name="time" value="خلال أسبوع"><span>خلال أسبوع</span></label><label><input type="radio" name="time" value="مستعجل"><span>مستعجل</span></label></div></fieldset><label class="bf-f">اسم البراند (اختياري)<input type="text" name="brand" maxlength="60" autocomplete="organization"></label><label class="bf-f">تفاصيل الفكرة (اختياري)<textarea name="note" rows="3" maxlength="600"></textarea></label><div class="bf-prev"><b>الرسالة</b><output aria-live="polite"></output></div><button type="submit">ابعت على واتساب</button></form><div class="ct-grid">
+<form class="bf" id="brief" aria-labelledby="bf-h"><h3 id="bf-h">جهّز طلبك في ثواني</h3><p>اختار اللي يناسبك، والرسالة هتتكتب لوحدها.</p><fieldset><legend>محتاج إيه؟</legend><div class="bf-opts"><label><input type="radio" name="type" value="تصميم سوشيال ميديا" checked><span>تصميم سوشيال ميديا</span></label><label><input type="radio" name="type" value="Key Visual"><span>Key Visual</span></label><label><input type="radio" name="type" value="Photo Manipulation"><span>Photo Manipulation</span></label><label><input type="radio" name="type" value="فيديو وموشن"><span>فيديو وموشن</span></label><label><input type="radio" name="type" value="حاجة تانية"><span>حاجة تانية</span></label></div></fieldset><fieldset><legend>الكمية</legend><div class="bf-opts"><label><input type="radio" name="size" value="تصميم واحد" checked><span>تصميم واحد</span></label><label><input type="radio" name="size" value="مجموعة تصميمات"><span>مجموعة تصميمات</span></label><label><input type="radio" name="size" value="شغل شهري"><span>شغل شهري</span></label></div></fieldset><fieldset><legend>الميعاد</legend><div class="bf-opts"><label><input type="radio" name="time" value="مرن" checked><span>مرن</span></label><label><input type="radio" name="time" value="خلال أسبوع"><span>خلال أسبوع</span></label><label><input type="radio" name="time" value="مستعجل"><span>مستعجل</span></label></div></fieldset><label class="bf-f">اسم البراند (اختياري)<input type="text" name="brand" maxlength="60" autocomplete="organization"></label><label class="bf-f">تفاصيل الفكرة (اختياري)<textarea name="note" rows="3" maxlength="600"></textarea></label><div class="bf-prev"><b>الرسالة</b><output aria-live="polite"></output></div><button type="submit">ابعت على واتساب</button></form><script id="bf-js">
+(()=>{const f=document.getElementById('brief');if(!f)return;const out=f.querySelector('output');
+/* قائمة الموبايل تتقفل بعد «اطلب تصميم» */
+document.querySelector('.nvm a.nv-cta')?.addEventListener('click',()=>{if(document.getElementById('nvm').classList.contains('open'))document.getElementById('nvBtn').click()});
+const msg=()=>{const d=new FormData(f),v=k=>(d.get(k)||'').trim();
+return ['مرحبًا إسلام، حابب أطلب تصميم.','• النوع: '+v('type'),'• الكمية: '+v('size'),'• الميعاد: '+v('time'),v('brand')&&'• البراند: '+v('brand'),v('note')&&'• التفاصيل: '+v('note')].filter(Boolean).join('\n')};
+const paint=()=>{out.textContent=msg()};f.addEventListener('input',paint);f.addEventListener('change',paint);paint();
+f.addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/201097235954?text='+encodeURIComponent(msg()),'_blank','noopener')});
+})();
+</script>
+<div class="ct-grid">
 <article class="cc cc-wa"><span class="cc-top"><svg class="ic3d" viewBox="0 0 120 124" aria-hidden="true" focusable="false">
 <defs>
 <linearGradient id="wf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4ff7a"/><stop offset=".48" stop-color="#25d366"/><stop offset="1" stop-color="#0b8a43"/></linearGradient>
@@ -1608,31 +1692,6 @@ load();
 new MutationObserver(()=>{load();if(!s.classList.contains('open'))v.forEach(x=>x.pause())}).observe(s,{attributes:true,attributeFilter:['class']});
 v.forEach(x=>new IntersectionObserver(es=>{if(!es[0].isIntersecting)x.pause()}).observe(x))})();
 </script>
-<style id="vp-style">
-.vp{position:relative;direction:ltr;overflow:hidden;border-radius:14px;background:radial-gradient(120% 80% at 50% 0,#1c3052,#060d1f);-webkit-tap-highlight-color:transparent}
-.vcard .vp video{background:transparent;border-radius:0;cursor:pointer}
-.vp button{display:grid;place-items:center;padding:0;border:0;cursor:pointer;background:none;color:#fff}
-.vp svg{width:18px;height:18px;fill:currentColor}
-.vp .vp-big{position:absolute;top:50%;left:50%;translate:-50% -50%;width:62px;height:62px;border-radius:50%;background:#e9ff3f;color:#0a1630;box-shadow:0 0 0 8px rgba(233,255,63,.18),0 8px 24px rgba(0,0,0,.4);transition:opacity .2s,scale .2s}
-.vp .vp-big svg{width:26px;height:26px}
-.vp .vp-big:hover{scale:1.08}
-.vp.on .vp-big{opacity:0;pointer-events:none}
-.vp-bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:14px;background:rgba(8,16,36,.82);border:1px solid rgba(233,255,63,.3);transition:opacity .25s,translate .25s}
-.vp:not(.used) .vp-bar,.vp.on.idle .vp-bar{opacity:0;translate:0 8px;pointer-events:none}
-.vp.on.idle .vp-bar:focus-within{opacity:1;translate:0;pointer-events:auto}
-.vp .vp-bar button{width:28px;height:28px;flex:none;border-radius:8px}
-.vp .vp-bar button:hover{color:#e9ff3f;background:rgba(255,255,255,.1)}
-.vp button:focus-visible,.vp input:focus-visible{outline:2px solid #e9ff3f;outline-offset:2px}
-.vp-seek{flex:1;min-width:0;height:22px;margin:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none;--p:0%}
-.vp-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#e9ff3f var(--p),rgba(255,255,255,.25) var(--p))}
-.vp-seek::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4px;border:0;border-radius:50%;background:#e9ff3f}
-.vp-seek::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.25)}
-.vp-seek::-moz-range-progress{height:4px;border-radius:4px;background:#e9ff3f}
-.vp-seek::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#e9ff3f}
-.vp-time{flex:none;font-size:11px;font-variant-numeric:tabular-nums;color:#dbe4f5}
-.vp:fullscreen{border-radius:0}
-.vcard .vp:fullscreen video{height:100%}
-</style>
 <script id="vp">
 /* مشغل خاص خفيف بألوان الموقع */
 (()=>{const I={play:'M8 5v14l11-7z',pause:'M6 5h4v14H6zM14 5h4v14h-4z',
@@ -1672,65 +1731,6 @@ const fit=()=>{const n=+st.dataset.s;if(innerWidth>820||n<1||n>4)return;
   ph.style.setProperty('--mk',k.toFixed(3));ph.style.setProperty('--mty',(T-ph.offsetTop-W+k*.853*W).toFixed(1)+'px')};
 new MutationObserver(fit).observe(st,{attributes:true,attributeFilter:['data-s']});
 addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit);fit();
-})();
-</script>
-<style id="mobile-tune">
-@media (max-width:600px){
-  /* الإحصائيات في صف واحد */
-  .wtop .wstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-  .wtop .wstats .ws{min-width:0;padding-inline:4px}
-  /* أزرار الأقسام: 3 أعمدة متساوية وسهلة اللمس */
-  :has(>a.go2){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
-  a.go2.chip{justify-content:center;gap:6px;min-height:44px;margin:0;padding:6px 8px;text-align:center;line-height:1.3;font-size:12.5px}
-  /* كارت القسم: العنوان والسهم فوق، والوصف بعرض الكارت */
-  .wlist .wc{padding:16px 14px;border-radius:20px}
-  .wlist .wc .wh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
-  .wlist .wc .wh>div:first-of-type{display:contents}
-  .wlist .wc .wh h2{grid-area:1/1;font-size:clamp(24px,7.6vw,32px);line-height:1.25}
-  .wlist .wc .wh .en{grid-area:2/1;margin:0;font-size:10.5px;letter-spacing:.18em}
-  .wlist .wc .wh .chev{grid-area:1/2/3/3;width:44px;height:44px}
-  .wlist .wc .wh .wnote{grid-area:3/1/4/3;margin-top:6px;font-size:13.5px;line-height:1.75}
-  .wlist .wc:not(.open) .wh .wnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .wlist .wc .wh .chip{grid-area:4/1/5/3;justify-self:start;margin-top:6px}
-  .bnote{font-size:13px;line-height:1.75}
-  /* مساحة لمس أكبر */
-  .act{min-width:40px;min-height:40px}
-  .cc-copy{min-width:44px;min-height:44px}
-  a.cc-a,a.cc-call{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:44px}
-  /* واتساب أصغر عشان ما يغطيش الشغل */
-  a.fab{gap:7px;min-height:42px;padding:9px 14px;font-size:12px;inset-inline-start:10px}
-  .vcard{flex-basis:76vw;padding:7px}
-}
-</style>
-<style id="bf-style">
-.bf{max-width:760px;margin:0 auto clamp(22px,4vh,40px);padding:clamp(16px,3vw,34px);border-radius:26px;text-align:right;direction:rtl;background:linear-gradient(160deg,rgba(40,70,140,.35),rgba(8,18,45,.7));border:1px solid rgba(233,255,63,.35);scroll-margin-top:90px}
-.bf h3{font-size:clamp(22px,3vw,32px);color:#e9ff3f;line-height:1.4}
-.bf>p{margin:2px 0 8px;color:#c4d0ea;font-size:14px}
-.bf fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
-.bf legend{margin-bottom:8px;font-weight:700;font-size:14px}
-.bf-opts{display:flex;flex-wrap:wrap;gap:8px}
-.bf-opts label{position:relative;cursor:pointer}
-.bf-opts input{position:absolute;opacity:0;width:1px;height:1px}
-.bf-opts span{display:flex;align-items:center;min-height:42px;padding:6px 16px;border-radius:999px;font-size:13.5px;border:1px solid rgba(190,225,255,.3);background:rgba(255,255,255,.05);transition:background .2s,color .2s}
-.bf-opts input:checked+span{background:#e9ff3f;border-color:#e9ff3f;color:#0a1630;font-weight:700}
-.bf-opts input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.bf-f{display:block;margin-top:14px;font-weight:700;font-size:14px}
-.bf-f input,.bf-f textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;border-radius:14px;border:1px solid rgba(190,225,255,.3);background:rgba(3,8,22,.6);color:#fff;font:400 16px/1.6 inherit;font-family:inherit;resize:vertical}
-.bf-f input:focus,.bf-f textarea:focus{outline:2px solid #e9ff3f;outline-offset:1px}
-.bf-prev{margin-top:16px;padding:12px 16px;border-radius:16px 4px 16px 16px;background:rgba(233,255,63,.09);border:1px dashed rgba(233,255,63,.4);font-size:13.5px;line-height:1.9}
-.bf-prev b{display:block;color:#e9ff3f;font-size:12px}
-.bf-prev output{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-.bf button{display:block;width:100%;min-height:52px;margin-top:14px;border:0;border-radius:999px;cursor:pointer;background:#e9ff3f;color:#0a1630;font:700 17px inherit;font-family:inherit}
-.bf button:hover{filter:brightness(1.08)}
-</style>
-<script id="bf-js">
-(()=>{const f=document.getElementById('brief');if(!f)return;const out=f.querySelector('output');
-/* قائمة الموبايل تتقفل بعد «اطلب تصميم» */
-document.querySelector('.nvm a.nv-cta')?.addEventListener('click',()=>{if(document.getElementById('nvm').classList.contains('open'))document.getElementById('nvBtn').click()});
-const msg=()=>{const d=new FormData(f),v=k=>(d.get(k)||'').trim();
-return ['مرحبًا إسلام، حابب أطلب تصميم.','• النوع: '+v('type'),'• الكمية: '+v('size'),'• الميعاد: '+v('time'),v('brand')&&'• البراند: '+v('brand'),v('note')&&'• التفاصيل: '+v('note')].filter(Boolean).join('\n')};
-const paint=()=>{out.textContent=msg()};f.addEventListener('input',paint);f.addEventListener('change',paint);paint();
-f.addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/201097235954?text='+encodeURIComponent(msg()),'_blank','noopener')});
 })();
 </script>
 </body>
